@@ -111,3 +111,5 @@ section + section { border-top: 1px solid var(--line); }
   .split.reverse > :first-child { order: 0; }
   nav a { margin-left: 18px; font-size: 12px; }
 }
+
+.photo-row video { aspect-ratio: 3 / 4; object-fit: cover; width: 100%; display: block; }
