@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chicken Tinder</title>
+<meta name="description" content="Swipe through cuisines together and find what you both want to eat.">
+<meta name="robots" content="noindex">
+<meta name="apple-mobile-web-app-title" content="Chicken Tinder">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#ff8a5c">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ink:#260b1b;--paper:#fff;--coral:#ff6847;--gold:#ffc53d;--ground:#ff8a5c}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:var(--ground);color:var(--ink);font:700 16px/1.45 Nunito,ui-rounded,system-ui,sans-serif;overflow-x:clip;transition:background-color .35s;-webkit-tap-highlight-color:transparent}
+main{min-height:100%;display:grid;place-items:center;padding:24px 20px;overflow-x:clip}
+section{width:100%;max-width:384px;display:grid;gap:20px;justify-items:center;text-align:center;animation:up .45s ease-out}
+h1,h2,p{margin:0}
+h1{font-weight:900;font-size:clamp(32px,9vw,42px);line-height:1.05;letter-spacing:-.02em;outline:0;overflow-wrap:anywhere}
+button{font:800 17px/1 Nunito,ui-rounded,system-ui,sans-serif;color:var(--ink);border:0;border-radius:20px;min-height:56px;padding:0 26px;cursor:pointer;transition:transform .12s;touch-action:manipulation}
+button:active{transform:scale(.95)}button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.go{background:var(--ink);color:#fff}
+.alt{background:#ffffffb3}
+.row{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+@keyframes up{from{opacity:0;transform:translateY(20px)}}
+@keyframes pop{0%{transform:scale(.3);opacity:0}50%{transform:scale(1.05)}70%{transform:scale(.95)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+
+<style>
+.fan{position:relative;width:100%;height:230px}
+.fan i{position:absolute;left:50%;top:18px;width:136px;height:190px;margin-left:-68px;border-radius:24px;background:var(--c);border:7px solid #fff;display:grid;place-items:center;font:normal 66px/1 system-ui;box-shadow:0 14px 28px -10px #260b1b66;transform:translateX(var(--x)) rotate(var(--r));transform-origin:50% 90%}
+.who{width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.who button{min-height:92px;font-size:22px;font-weight:900;padding:0 10px;border:5px solid #fff}
+.ask{font-weight:900;font-size:20px;margin-top:4px}
+</style>
+<section id="welcome">
+  <div class="fan" aria-hidden="true">
+    <i style="--c:#6fc8ff;--x:-96px;--r:-20deg">🍣</i>
+    <i style="--c:#3ddc97;--x:96px;--r:20deg">🌮</i>
+    <i style="--c:#ff9ec4;--x:-50px;--r:-10deg">🍜</i>
+    <i style="--c:#c79bff;--x:50px;--r:10deg">🍕</i>
+    <i style="--c:#ffd93d;--x:0px;--r:0deg">🐔</i>
+  </div>
+  <div>
+    <h1 tabindex="-1">Chicken Tinder</h1>
+    <p style="margin-top:10px">Can't decide what to eat? Swipe through options together and find your perfect match!</p>
+  </div>
+  <p class="ask" id="ask">Who's swiping first?</p>
+  <div class="who" role="group" aria-labelledby="ask">
+    <button id="first0" style="background:#ff9ec4">Katherine</button>
+    <button id="first1" style="background:#5fd9e8">Jesse</button>
+  </div>
+</section>
+
+<style>
+.bar{width:100%;height:10px;border-radius:9px;background:#ffffff80;overflow:hidden}
+.bar b{display:block;height:100%;border-radius:9px;background:var(--ink);transition:width .3s}
+.deck{position:relative;width:100%;height:clamp(330px,54vh,420px)}
+.card{position:absolute;inset:0;background:#fff;border-radius:34px;overflow:hidden;display:grid;grid-template-rows:1fr auto;box-shadow:0 24px 44px -18px #260b1b80;user-select:none;-webkit-user-select:none;touch-action:none;cursor:grab;will-change:transform}
+.card.next{transform:scale(.94) translateY(20px);box-shadow:none;pointer-events:none}
+.face{margin:12px 12px 0;border-radius:24px;display:grid;place-items:center;font:normal clamp(92px,28vw,120px)/1 system-ui;background:radial-gradient(circle,#ffffffd9 0 34%,#ffffff66 34.5% 50%,#ffffff2e 50.5% 68%,transparent 68.5%),var(--c)}
+.info{padding:16px 20px 20px;display:grid;gap:8px;justify-items:center}
+.info h2{font-weight:900;font-size:30px;line-height:1.05}
+.tag{display:inline-block;padding:4px 13px;border-radius:99px;background:var(--c,#ffe6a3);font-size:14px;font-weight:800}
+.stamp{position:absolute;top:30px;padding:6px 14px;border-radius:14px;border:5px solid;background:#fff;font-weight:900;font-size:28px;line-height:1.1;opacity:0;pointer-events:none}
+.yum{left:26px;color:#087a4b;transform:rotate(-12deg)}.nope{right:26px;color:#c8102e;transform:rotate(12deg)}
+.acts button{min-width:112px}
+#undo{min-width:0;padding:0 18px}
+</style>
+<section id="swipe" hidden>
+  <div>
+    <h1 id="turn" tabindex="-1" style="font-size:32px"></h1>
+    <p>Swipe left to skip, right to eat</p>
+  </div>
+  <div class="bar"><b id="prog"></b></div>
+  <div class="deck" id="deck"></div>
+  <div class="row acts" style="margin-top:8px">
+    <button class="alt" id="no">Nope</button>
+    <button class="alt" id="undo" aria-label="Undo last swipe">Undo</button>
+    <button class="go" id="yes">Yum</button>
+  </div>
+  <p id="count" aria-live="polite"></p>
+</section>
+
+<section id="handoff" hidden>
+  <div style="font-size:88px;line-height:1" aria-hidden="true">🤫</div>
+  <h1 tabindex="-1">Pass the phone to <span id="who"></span></h1>
+  <p>No peeking! Tap below when you're ready.</p>
+  <button class="go" id="ready">I'm ready</button>
+</section>
+
+<style>
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;width:100%}
+.grid div{background:var(--c);border:5px solid #fff;border-radius:24px;padding:16px 6px;display:grid;gap:6px;font-weight:900;animation:pop .6s ease-out backwards;transition:transform .12s,border-color .12s}
+.grid div:only-child{grid-column:1/-1}
+.grid span{font:normal 48px/1.1 system-ui}
+.grid .on{border-color:var(--ink);transform:scale(1.05)}
+#tonight{font-weight:900;font-size:26px;line-height:1.15;min-height:30px}
+.likes{width:100%;background:#fff;border-radius:24px;padding:18px;display:grid;gap:10px}
+.likes h2{font-size:18px;font-weight:900;overflow-wrap:anywhere}
+.likes .row{gap:8px}
+</style>
+<section id="results" hidden>
+  <div id="face" style="font-size:64px;line-height:1" aria-hidden="true"></div>
+  <h1 id="rh" tabindex="-1"></h1>
+  <p id="rp"></p>
+  <div id="out" style="width:100%;display:grid;gap:12px"></div>
+  <div id="tonight" aria-live="polite"></div>
+  <div class="row">
+    <button class="go" id="pick">Pick for us!</button>
+    <button class="alt" id="redo"></button>
+  </div>
+</section>
+
+</main>
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js" async></script>
+<script>
+{
+const FOODS=[
+ ["italian","Italian","🇮🇹",["European","Comfort"],"#ff8a5c"],
+ ["japanese","Japanese","🇯🇵",["Asian","Light"],"#ff9ec4"],
+ ["mexican","Mexican","🇲🇽",["Latin","Casual"],"#3ddc97"],
+ ["indian","Indian","🇮🇳",["Asian","Spicy"],"#ffb02e"],
+ ["chinese","Chinese","🇨🇳",["Asian","Variety"],"#ff7a7a"],
+ ["thai","Thai","🇹🇭",["Asian","Spicy"],"#9aa5ff"],
+ ["vietnamese","Vietnamese","🇻🇳",["Asian","Fresh"],"#ffd93d"],
+ ["korean","Korean","🇰🇷",["Asian","Bold"],"#5fd9e8"],
+ ["american","American","🇺🇸",["Western","Casual"],"#74b4ff"],
+ ["mediterranean","Mediterranean","🫒",["Healthy","Fresh"],"#bfe356"],
+ ["french","French","🇫🇷",["European","Fancy"],"#cda6ff"],
+ ["greek","Greek","🇬🇷",["European","Hearty"],"#6fc8ff"],
+ ["bowls","Salads & Bowls","🥗",["Healthy","Light"],"#7fe08a"]
+].map(([id,name,emoji,tags,c])=>({id,name,emoji,tags,c}));
+// Each turn deals one unseen joke per cuisine; a list starts over once all of it has been seen.
+const JOKES={
+italian:["Say \"when\" for the parmesan. We both know you won't","Pasta la vista, carb counting","The breadsticks are not dinner. They are a warm-up","You're one gnocchi away from a nap","Penne for your thoughts?","Pizza is a pie chart of how much you'll eat","Tiramisu: coffee, but it loves you back","Nobody has ever cooked the right amount of spaghetti","Life is a combination of carbs and more carbs","In a complicated relationship with burrata"],
+japanese:["Raw fish that somehow costs more than your rent","This is how we roll","Miso hungry","Soy into this","One more roll, said six rolls ago","Wasabi: the shortcut to feeling everything at once","Udon even know how good this will be","Tempura-ry happiness, permanent cravings","Ramen: the only hot tub for noodles","The edamame is free cardio for your fingers"],
+mexican:["Guac is extra but your happiness shouldn't be","Let's taco 'bout it","The chips will ruin your appetite. Proceed","In queso emergency, order this","A burrito is a sleeping bag for beans","Nacho average Monday, whatever day it is","It's not a second margarita, it's a side","Salsa: the only dancing required tonight","Shell yes","Holy guacamole, we might actually agree"],
+indian:["Spicy enough to make you cry, in a good way","Naan of your business how much bread we order","Curry up and swipe right","You said medium. The chef heard a dare","Samosa for you, samosa for me","The sauce is the meal. The rest is a spoon","This could be the start of something butterful","Paneer and dear to my heart","Your leftovers will be tomorrow's main event","Biryani: finding the good bit is a treasure hunt"],
+chinese:["Fortune cookie said you'd pick this","Dim sum? We'll take all of them","Wok this way","Soup dumplings: a delicious burn risk","You had me at scallion pancake","One order of dumplings each. No sharing. Be adults","The leftovers will not survive until morning","Lo mein, high expectations","The lazy Susan is the hardest worker here","Chili crisp makes everything your best idea yet"],
+thai:["Pad Thai: undefeated since your first bite","Thai'd up tonight? Good","Mango sticky rice is the real reason we're going","\"Thai hot\" is a legally binding decision","Curry in every color, like a mood ring","This one's a real Thai-breaker","Peanut sauce should come by the pint","Coconut milk: putting out fires since forever","Green curry, green light","Iced tea so orange it needs sunglasses"],
+vietnamese:["Pho real, it's pronounced 'fuh'","Pho-get cooking tonight","Banh mi: the sandwich other sandwiches look up to","Un-pho-gettable","Summer rolls: a salad wearing a raincoat","That iced coffee will have you up until Thursday","Half soup, half herb garden","Broth that worked harder today than we did","It's a bowl big enough to have a deep end","Pho-nomenal choice, if you make it"],
+korean:["K-pop for your taste buds","Seoul food","Kimchi: it only gets better with age, like us","Bibimbap: fun to say, better to eat","You cook it yourself and still have to tip","Twelve tiny side dishes, zero regrets","That fried chicken is louder than this conversation","Your jacket will smell like barbecue. Worth it","Everything's better with an egg on top","You bulgogi me at hello"],
+american:["Burgers bigger than your life problems","Fries before guys, and everyone else","Lettuce be honest, you want a burger","Mac and cheese counts as a side. Allegedly","Ranch is a beverage if you believe","Brisket: 14 hours to make, 4 minutes to eat","Would you like fries with those fries?","You'll need both hands and several napkins","Relish the moment","\"I'll just have a bite of yours\" is a declaration of war"],
+mediterranean:["Hummus where the heart is","Olive this for us","You falafel good after this one","Feta late than never","It's healthy, so the third pita is free","Tzatziki: hard to spell, easy to finish","We're on a roll. A grape leaf roll","Keep calm and pass the hummus","Dressed like a salad, eats like a feast","Pita the person who swipes left"],
+french:["Eat snails and pretend you're fancy","Butter, with a side of butter","Crêpe expectations","Brie yourself","Onion soup: a cheese blanket with secrets","Baguette about your diet","It's just fries, but with an accent","Croissants: 90% flakes, 100% on your shirt","Soufflé: rises to the occasion, unlike us","Quiche me, I'm hungry"],
+greek:["You're my gyro","It's all Greek to me, and I'll have seconds","Feta make a decision soon","Souvlaki to have you","Spanakopita: spinach that got a glow-up","We came for dinner and stayed for the baklava","Extra tzatziki is a love language","Opa! But please don't break our plates","The lemon potatoes are the main character","Phyllo your heart"],
+bowls:["Lettuce be good tonight","We'll be hungry again at 9, and that's fine","Romaine calm, it's only dinner","A $17 bowl of leaves, and worth every leaf","Kale yeah","Avocado is extra. So are we","Bowled over by our own self-control","Quinoa: easier to eat than to pronounce","The healthy choice, so dessert is legally required","Croutons are just bread with a good publicist"]
+};
+let left={};try{left=JSON.parse(localStorage.getItem('ct-jokes'))||{}}catch{}
+function freshJokes(){
+  const out={};
+  for(const id in JOKES){
+    if(!Array.isArray(left[id])||!left[id].length)left[id]=shuffle(JOKES[id].map((_,i)=>i));
+    out[id]=left[id].pop();
+  }
+  try{localStorage.setItem('ct-jokes',JSON.stringify(left))}catch{}
+  return out;
+}
+const by=Object.fromEntries(FOODS.map(f=>[f.id,f]));
+const $=i=>document.getElementById(i);
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const SCREENS=['welcome','swipe','handoff','results'];
+// phase: welcome, 0 (first player), handoff, 1 (second player), results
+let S={phase:'welcome',names:['Katherine','Jesse'],order:[],i:0,likes:[[],[]],winner:null,jokes:{}};
+let busy=false,spin=0,party=0;
+
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const who=n=>S.names[n];
+const ground=c=>document.body.style.setProperty('--ground',c);
+
+function show(focus=true){
+  const id=typeof S.phase==='number'?'swipe':S.phase;
+  SCREENS.forEach(s=>$(s).hidden=s!==id);
+  if(id==='welcome')ground('#ff8a5c');
+  if(id==='swipe'){$('turn').textContent=who(S.phase)+"'s turn";deal()}
+  if(id==='handoff'){ground('#ffb02e');$('who').textContent=who(1)}
+  if(id==='results')results();
+  if(focus){scrollTo(0,0);$(id).querySelector('h1').focus({preventScroll:true})}
+}
+
+const cardHTML=(f,next)=>`<article class="card${next?' next':''}" style="--c:${f.c}"${next?' aria-hidden="true"':''}>
+<div class="face" aria-hidden="true">${f.emoji}</div>
+<div class="info"><h2>${f.name}</h2><p>${JOKES[f.id][S.jokes[f.id]]||JOKES[f.id][0]}</p><div class="row" style="gap:8px">${f.tags.map(t=>`<span class="tag">${t}</span>`).join('')}</div></div>
+<div class="stamp yum" aria-hidden="true">YUM</div><div class="stamp nope" aria-hidden="true">NOPE</div></article>`;
+
+function deal(){
+  const n=S.order.length,f=by[S.order[S.i]],g=by[S.order[S.i+1]];
+  ground(f.c);
+  $('deck').innerHTML=(g?cardHTML(g,true):'')+cardHTML(f);
+  $('prog').style.width=(S.i+1)/n*100+'%';
+  $('count').textContent=`${S.i+1} of ${n}`;
+  $('undo').disabled=S.i===0;
+  drag($('deck').lastElementChild);
+}
+
+const stamps=(el,x)=>{
+  el.querySelector('.yum').style.opacity=Math.min(Math.max(x/100,0),1);
+  el.querySelector('.nope').style.opacity=Math.min(Math.max(-x/100,0),1);
+};
+function drag(el){
+  let s=null,x=0,y=0;
+  el.onpointerdown=e=>{if(busy||s)return;s=[e.clientX,e.clientY,e.pointerId];x=y=0;el.setPointerCapture(e.pointerId);el.style.transition='none'};
+  el.onpointermove=e=>{if(!s||e.pointerId!==s[2])return;x=e.clientX-s[0];y=e.clientY-s[1];el.style.transform=`translate(${x}px,${y}px) rotate(${x/20}deg)`;stamps(el,x)};
+  const end=e=>{
+    if(!s||e.pointerId!==s[2])return;s=null;
+    if(e.type==='pointerup'&&Math.abs(x)>100)return swipe(x>0,y);
+    el.style.transition='transform .2s ease-out';el.style.transform='';stamps(el,0);
+  };
+  el.onpointerup=end;el.onpointercancel=end;
+}
+
+function swipe(like,y=0){
+  if(busy||typeof S.phase!=='number')return;
+  busy=true;
+  const el=$('deck').lastElementChild,d=like?1:-1;
+  stamps(el,d*100);
+  el.style.transition='transform .35s ease-in,opacity .35s ease-in';
+  el.style.transform=`translate(${d*150}%,${y}px) rotate(${d*20}deg)`;el.style.opacity=0;
+  setTimeout(()=>{
+    busy=false;
+    if(like)S.likes[S.phase].push(S.order[S.i]);
+    if(++S.i<S.order.length)return deal();
+    S.i=0;S.phase=S.phase===0?'handoff':'results';
+    show();
+    if(S.phase==='results'&&matches().length)confettiGo();
+  },calm?0:330);
+}
+function undo(){
+  if(busy||!S.i)return;
+  S.i--;S.likes[S.phase]=S.likes[S.phase].filter(id=>id!==S.order[S.i]);deal();
+}
+
+const matches=()=>FOODS.filter(f=>S.likes.every(l=>l.includes(f.id)));
+function results(){
+  const m=matches(),out=$('out');
+  ground(m.length?'#ffd93d':'#9aa5ff');
+  $('face').textContent=m.length?'🎉':'😅';
+  $('rh').textContent=m.length?'You both want…':'No matches!';
+  $('rp').textContent=m.length?'':"You two couldn't agree. Here's what each of you picked:";
+  $('rp').hidden=!!m.length;
+  $('redo').textContent=m.length?'Redo':'Try again';
+  $('pick').hidden=m.length<2;$('pick').disabled=false;$('pick').textContent='Pick for us!';
+  $('tonight').hidden=!m.length;
+  if(m.length){
+    out.innerHTML='<div class="grid">'+m.map((f,i)=>`<div data-id="${f.id}" style="--c:${f.c};animation-delay:${i*.1}s"><span aria-hidden="true">${f.emoji}</span>${f.name}</div>`).join('')+'</div>';
+    if(m.length===1)S.winner=m[0].id;
+    mark(S.winner);tonight();
+  }else{
+    out.innerHTML=[0,1].map(n=>`<div class="likes"><h2></h2><div class="row">${FOODS.filter(f=>S.likes[n].includes(f.id)).map(f=>`<span class="tag" style="--c:${f.c}">${f.emoji} ${f.name}</span>`).join('')||'Nothing 😬'}</div></div>`).join('');
+    out.querySelectorAll('h2').forEach((h,n)=>h.textContent=who(n)+' liked:');
+  }
+}
+const mark=id=>$('out').querySelectorAll('[data-id]').forEach(e=>e.classList.toggle('on',e.dataset.id===id));
+const tonight=()=>{const f=by[S.winner];$('tonight').textContent=f?`Tonight: ${f.emoji} ${f.name}!`:''};
+
+function pick(){
+  const m=matches(),rnd=()=>m[Math.random()*m.length|0].id;
+  S.winner=null;tonight();$('pick').disabled=true;$('pick').textContent='Picking…';
+  let n=0;clearInterval(spin);
+  spin=setInterval(()=>{
+    const id=rnd();mark(id);
+    if(++n>12){clearInterval(spin);S.winner=id;tonight();$('pick').disabled=false;$('pick').textContent='Pick again'}
+  },100);
+}
+
+function confettiGo(){
+  if(calm||!window.confetti)return;
+  const end=Date.now()+1500,colors=['#ff6847','#3ddc97','#74b4ff','#ff9ec4','#cda6ff','#ffffff'];
+  cancelAnimationFrame(party);
+  const frame=()=>{
+    confetti({particleCount:3,angle:60,spread:55,origin:{x:0},colors});
+    confetti({particleCount:3,angle:120,spread:55,origin:{x:1},colors});
+    if(Date.now()<end)party=requestAnimationFrame(frame);
+  };
+  frame();
+}
+
+const begin=names=>{
+  S={phase:0,names,order:shuffle(FOODS.map(f=>f.id)),i:0,likes:[[],[]],winner:null,jokes:freshJokes()};
+  show();
+};
+$('first0').onclick=()=>begin(['Katherine','Jesse']);
+$('first1').onclick=()=>begin(['Jesse','Katherine']);
+$('yes').onclick=()=>swipe(true);
+$('no').onclick=()=>swipe(false);
+$('undo').onclick=undo;
+$('ready').onclick=()=>{S.phase=1;S.i=0;S.jokes=freshJokes();show()};
+$('pick').onclick=pick;
+$('redo').onclick=()=>{clearInterval(spin);S.phase='welcome';show()};
+addEventListener('keydown',e=>{
+  if(typeof S.phase!=='number'||e.repeat)return;
+  if(e.key==='ArrowRight')swipe(true);
+  if(e.key==='ArrowLeft')swipe(false);
+});
+
+const start=d=>{
+  if(d&&d.S&&d.S.jokes)S=d.S;
+  show(false);
+};
+const hot=window.claude?.hot;
+hot?.snapshot?.(()=>({S}));
+hot?.ready?hot.ready(start):start(hot?.data??{});
+}
+</script>
+</body>
+</html>
