@@ -184,3 +184,14 @@ body.on-bg .site-footer { background: var(--white); }
 .award { margin: 16px 0 0; width: 240px; max-width: 100%; }
 .award img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; object-position: center 55%; }
 .award figcaption { margin-top: 10px; font-size: 14px; color: var(--muted); line-height: 1.45; }
+
+/* Projects: four real apps */
+.projects.four { grid-template-columns: repeat(4, 1fr); }
+.projects a.project { text-decoration: none; color: inherit; display: block; }
+.project img { transition: transform .3s, box-shadow .3s; }
+.projects a.project:hover img { transform: translateY(-3px); box-shadow: 0 12px 28px rgba(0,0,0,.12); }
+.projects.four .project img { aspect-ratio: 16 / 10; }
+#main-projects .projects.four, .band.white .projects.four { grid-template-columns: repeat(2, 1fr); gap: clamp(28px, 4vw, 56px); }
+.project .go { display: inline-block; margin-top: 10px; color: var(--accent); font-size: 15px; }
+@media (max-width: 800px) { .projects.four, .band.white .projects.four { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 520px) { .projects.four, .band.white .projects.four { grid-template-columns: 1fr; } }
