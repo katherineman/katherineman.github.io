@@ -171,3 +171,10 @@ body.on-bg .site-footer { background: var(--white); }
 .tags li { margin: 0; padding: 7px 16px; border-radius: 300px; background: #efeffc; color: #4b4ac4; font-size: 14px; }
 @media (max-width: 800px) { .extras { grid-template-columns: 1fr; } }
 .extra li a { color: var(--accent); text-underline-offset: 3px; }
+
+/* All job titles in purple */
+.role { font-family: var(--head); color: var(--accent); font-size: clamp(19px, 1.7vw, 23px); letter-spacing: -0.02em; }
+.role .team { color: var(--accent); }
+.extra .role a { color: inherit; }
+.extra .role-block + .role-block { margin-top: 18px; padding-top: 16px; }
+.extra .role-block ul { margin-top: 10px; }
