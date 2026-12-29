@@ -196,3 +196,5 @@ body.on-bg .site-footer { background: var(--white); }
 @media (max-width: 800px) { .projects.four, .band.white .projects.four { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 520px) { .projects.four, .band.white .projects.four { grid-template-columns: 1fr; } }
 .project p { line-height: 1.55; } .project p em { color: #777; font-style: normal; font-size: 14px; }
+.projects.four.two-col { grid-template-columns: repeat(2, 1fr); gap: clamp(28px, 4vw, 56px); }
+@media (max-width: 520px) { .projects.four.two-col { grid-template-columns: 1fr; } }
