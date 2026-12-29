@@ -179,3 +179,8 @@ body.on-bg .site-footer { background: var(--white); }
 .extra .role-block + .role-block { margin-top: 18px; padding-top: 16px; }
 .extra .role-block ul { margin-top: 10px; }
 .role > span:only-child { white-space: normal; }
+
+/* Award photo in Volunteering */
+.award { margin: 16px 0 0; width: 240px; max-width: 100%; }
+.award img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; object-position: center 55%; }
+.award figcaption { margin-top: 10px; font-size: 14px; color: var(--muted); line-height: 1.45; }
