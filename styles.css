@@ -178,3 +178,4 @@ body.on-bg .site-footer { background: var(--white); }
 .extra .role a { color: inherit; }
 .extra .role-block + .role-block { margin-top: 18px; padding-top: 16px; }
 .extra .role-block ul { margin-top: 10px; }
+.role > span:only-child { white-space: normal; }
