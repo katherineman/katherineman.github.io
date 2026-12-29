@@ -147,3 +147,27 @@ body.on-bg .site-footer { background: var(--white); }
   .site-footer .wrap { grid-template-columns: 1fr 1fr; }
   .site-footer .wrap > :first-child { grid-column: 1 / -1; }
 }
+
+/* Resume: per-role blocks */
+.role-block + .role-block { margin-top: 30px; padding-top: 26px; border-top: 1px solid #ececea; }
+.role-block .role { margin-bottom: 0; }
+.role .team { font-family: var(--body); color: inherit; }
+.role.current .team { color: var(--accent); }
+.role-block ul { margin-top: 14px; }
+
+/* Resume: education, skills, volunteering */
+.extras { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin: 0 var(--gutter); }
+.extra { background: var(--white); padding: clamp(28px, 3.5vw, 48px); }
+.extra.wide { grid-column: 1 / -1; }
+.extra h2 { font-size: clamp(26px, 2.4vw, 34px); letter-spacing: -0.03em; margin-bottom: 22px; }
+.extra h3 { font-size: 19px; margin: 18px 0 8px; }
+.extra h2 + h3 { margin-top: 0; }
+.extra p { margin: 0 0 6px; font-size: 16px; }
+.extra .meta { color: var(--muted); font-size: 14px; margin-bottom: 12px; }
+.extra .role a { color: inherit; text-underline-offset: 3px; }
+.extra ul:not(.tags) { margin: 18px 0 0; padding-left: 20px; }
+.extra li { margin-bottom: 10px; font-size: 15.5px; }
+.tags { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+.tags li { margin: 0; padding: 7px 16px; border-radius: 300px; background: #efeffc; color: #4b4ac4; font-size: 14px; }
+@media (max-width: 800px) { .extras { grid-template-columns: 1fr; } }
+.extra li a { color: var(--accent); text-underline-offset: 3px; }
